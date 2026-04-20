@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do'kon Mahsulotlari</title>
+    <style>
+        body {font-family: Arial; margin: 20px;}
+        .products {display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;}
+        .card {border: 1px solid #ddd; border-radius: 10px; padding: 15px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1);}
+        .card img {width: 100%; height: 200px; object-fit: cover; border-radius: 8px;}
+        .rating {color: #f90;}
+        .wishlist {cursor: pointer; float: right; font-size: 1.5em;}
+    </style>
+</head>
+<body>
+    <h1>Mahsulotlar</h1>
+    <div class="products" id="products"></div>
+
+    <script>
+        const products = [
+            {id:1, name:"Smartfon", price:450, rating:4.8, img:"https://via.placeholder.com/300x200?text=Phone"},
+            {id:2, name:"Noutbuk", price:1200, rating:4.5, img:"https://via.placeholder.com/300x200?text=Laptop"},
+            {id:3, name:"Quloqchin", price:89, rating:4.9, img:"https://via.placeholder.com/300x200?text=Headphones"}
+        ];
+
+        function renderProducts() {
+            const container = document.getElementById('products');
+            container.innerHTML = products.map(p => `
+                <div class="card" data-id="${p.id}">
+                    <span class="wishlist" onclick="toggleWishlist(${p.id})">❤️</span>
+                    <img src="${p.img}" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <p class="rating">${'★'.repeat(Math.floor(p.rating))}</p>
+                    <p><strong>$${p.price}</strong></p>
+                    <button onclick="quickView(${p.id})">Tez ko‘rish</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleWishlist(id) { alert(`Mahsulot ${id} wishlistga qo‘shildi!`); }
+        function quickView(id) { alert(`Tez ko‘rish: Mahsulot ${id}`); }
+
+        renderProducts();
+    </script>
+</body>
+</html>
